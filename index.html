@@ -1,463 +1,157 @@
-
 <!DOCTYPE html>
-<html lang="uz">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#090909">
-<title>GAB-X MINI GAMES</title>
+<html lang="uz"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>GAB-X COIN RUSH</title>
 <style>
-:root{
- --bg:#090909;--panel:#151515;--gold:#e8bd62;
- --gold2:#a77a29;--text:#f7f3e9;--muted:#aaa39a;
- --line:#383027;--green:#55c58b;--red:#e16b6b;
-}
-*{box-sizing:border-box}
-body{
- margin:0;background:var(--bg);color:var(--text);
- font-family:Arial,sans-serif;min-height:100vh;
-}
-button{font:inherit;cursor:pointer}
-button:disabled{opacity:.5;cursor:not-allowed}
-header{
- position:sticky;top:0;z-index:5;
- background:#101010ed;border-bottom:1px solid var(--line);
- backdrop-filter:blur(15px);
-}
-.top{
- max-width:1100px;margin:auto;padding:17px 20px;
- display:flex;align-items:center;justify-content:space-between;
- gap:12px;
-}
-.brand{font-size:20px;font-weight:900;letter-spacing:1px}
-.brand span{color:var(--gold)}
-.balance{
- border:1px solid var(--gold2);border-radius:10px;
- padding:9px 13px;color:var(--gold);font-weight:bold;
- white-space:nowrap;
-}
-main{max-width:1100px;margin:auto;padding:25px 18px 60px}
-.hero{
- text-align:center;padding:40px 15px;
- border:1px solid var(--line);border-radius:20px;
- background:radial-gradient(ellipse at top,#44331b 0%,#19140e 38%,#111 78%);
-}
-.kicker{font-size:11px;letter-spacing:4px;color:var(--gold)}
-h1{font-size:clamp(30px,7vw,54px);margin:15px 0}
-.hero p{color:var(--muted);font-size:14px}
-.stats{
- display:grid;grid-template-columns:repeat(3,1fr);
- gap:12px;margin:20px 0;
-}
-.stat,.game,.box{
- background:var(--panel);border:1px solid var(--line);
- border-radius:14px;padding:17px;
-}
-.stat span{display:block;color:var(--muted);font-size:12px}
-.stat strong{display:block;color:var(--gold);font-size:22px;margin-top:7px}
-.section-title{margin:35px 0 17px;font-size:21px}
-.games{
- display:grid;grid-template-columns:repeat(3,1fr);gap:14px;
-}
-.game{cursor:pointer;transition:.2s}
-.game:hover{border-color:var(--gold);transform:translateY(-3px)}
-.game .symbol{font-size:29px;color:var(--gold);font-weight:900}
-.game h3{margin:12px 0 5px;font-size:16px}
-.game p{font-size:12px;color:var(--muted);margin:0}
-.game-area{margin-top:25px;display:none}
-.game-area.active{display:block}
-.game-head{
- display:flex;justify-content:space-between;
- align-items:center;gap:10px;margin-bottom:15px;
-}
-.game-head h2{margin:0;color:var(--gold)}
-.back,.secondary{
- background:#24211d;color:var(--text);
- border:1px solid var(--line);padding:10px 15px;
- border-radius:9px;
-}
-.playbox{
- text-align:center;background:linear-gradient(145deg,#201a12,#111);
- border:1px solid var(--gold2);border-radius:17px;padding:25px 15px;
-}
-.display{
- font-size:clamp(35px,9vw,60px);font-weight:bold;
- color:var(--gold);margin:20px 0;
- letter-spacing:5px;
-}
-.gold-btn{
- background:linear-gradient(120deg,#f1d38a,#b17b27);
- color:#17110a;border:0;border-radius:10px;
- padding:13px 22px;font-weight:900;
-}
-.gold-btn:active{transform:scale(.97)}
-.controls{
- display:flex;justify-content:center;align-items:center;
- gap:10px;flex-wrap:wrap;margin:15px 0;
-}
-select{
- background:#211d17;color:white;border:1px solid var(--gold2);
- padding:12px;border-radius:8px;
-}
-.message{color:var(--muted);min-height:25px;margin:12px 0}
-.good{color:var(--green)!important}
-.bad{color:var(--red)!important}
-.wheel{
- width:min(260px,75vw);height:min(260px,75vw);
- border-radius:50%;margin:20px auto;
- border:8px solid var(--gold);
- background:conic-gradient(
- #e6bd64 0 45deg,#47321b 45deg 90deg,
- #e6bd64 90deg 135deg,#47321b 135deg 180deg,
- #e6bd64 180deg 225deg,#47321b 225deg 270deg,
- #e6bd64 270deg 315deg,#47321b 315deg 360deg);
- display:grid;place-items:center;
- box-shadow:0 0 30px #bd8b3440;
- transition:transform 3s cubic-bezier(.15,.7,.15,1);
-}
-.wheel span{
- background:#111;border:2px solid var(--gold);
- border-radius:50%;padding:20px;font-weight:bold;color:var(--gold);
-}
-.coins{display:flex;justify-content:center;gap:15px}
-.coin{
- width:110px;height:110px;border-radius:50%;
- background:radial-gradient(circle,#f9dc92,#b17b27);
- border:6px double #68451a;color:#211508;
- font-size:18px;font-weight:900;
- display:grid;place-items:center;
-}
-.dice{font-size:90px;color:var(--gold)}
-table{width:100%;border-collapse:collapse;font-size:13px}
-td,th{padding:13px 7px;text-align:left;border-bottom:1px solid var(--line)}
-th{color:var(--gold)}
-footer{
- text-align:center;padding:25px;color:#777;
- border-top:1px solid var(--line);font-size:12px;
-}
-.history{color:var(--muted);font-size:13px;line-height:2}
-.hidden{display:none!important}
-@media(max-width:650px){
- .games{grid-template-columns:repeat(2,1fr)}
- .stats{gap:7px}
- .stat{padding:12px}
- .stat strong{font-size:18px}
- main{padding-left:12px;padding-right:12px}
-}
-@media(max-width:360px){
- .games{grid-template-columns:1fr}
- .brand{font-size:16px}
-}
-</style>
-</head>
-<body>
+:root{--bg:#070b1f;--p:#00d4ff;--v:#9b5cff;--g:#ffd24a;--t:#eaf2ff;--card:rgba(255,255,255,.07)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:radial-gradient(circle at 20% 0,#1a1050,#070b1f 60%);color:var(--t);font-family:system-ui,sans-serif;min-height:100vh;padding-bottom:70px}
+.w{max-width:520px;margin:auto;padding:14px}
+.card{background:var(--card);border:1px solid rgba(0,212,255,.25);border-radius:16px;padding:14px;margin:10px 0;backdrop-filter:blur(10px)}
+h1{margin:0;font-size:20px;background:linear-gradient(90deg,var(--p),var(--v));-webkit-background-clip:text;color:transparent}
+h3{margin:4px 0 8px}
+input,select,textarea{width:100%;padding:11px;margin:5px 0;border-radius:10px;border:1px solid #2b3a7a;background:#0d1330;color:var(--t);font-size:15px}
+button{padding:11px 14px;border:0;border-radius:10px;font-weight:700;color:#04101f;background:linear-gradient(90deg,var(--p),var(--v));cursor:pointer;font-size:14px}
+button.s{background:#222c5c;color:var(--t)} button.r{background:#ff4d6d;color:#fff} button.ok{background:#2ee59d}
+.row{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.top{display:flex;justify-content:space-between;align-items:center}
+.coin{color:var(--g);font-weight:800}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:#0b1030;border-top:1px solid #243170;padding-bottom:env(safe-area-inset-bottom)}
+nav button{flex:1;border-radius:0;background:none;color:#8fa3ff;padding:14px 4px}
+nav button.a{color:var(--p)}
+canvas{width:100%;border-radius:14px;background:#0a1030;border:1px solid var(--v);touch-action:none;display:block}
+.msg{color:#ff9bb0;font-size:13px;min-height:18px}
+.pill{padding:2px 8px;border-radius:99px;font-size:12px;background:#222c5c}
+.hide{display:none}
+</style></head><body>
+<div class="w" id="app"></div>
+<nav id="nav" class="hide"></nav>
+<script type="module">
+import{initializeApp}from"https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+import{getAuth,onAuthStateChanged,createUserWithEmailAndPassword,signInWithEmailAndPassword,signOut,browserLocalPersistence,setPersistence}from"https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+import{getFirestore,doc,getDoc,setDoc,updateDoc,addDoc,collection,query,where,orderBy,limit,getDocs,serverTimestamp,increment,writeBatch,deleteDoc}from"https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
-<header>
- <div class="top">
-  <div class="brand">GAB-X <span>MINI GAMES</span></div>
-  <div class="balance">COIN: <span id="balance">1000</span></div>
- </div>
-</header>
+const app=initializeApp({apiKey:"AIzaSyBMzBEuCMaEMkpOGjUNkQdKnxs7ycllpz8",authDomain:"gab-x-mini.firebaseapp.com",projectId:"gab-x-mini",storageBucket:"gab-x-mini.firebasestorage.app",messagingSenderId:"305681683510",appId:"1:305681683510:web:b2e8bd917fa40e51477497"});
+const auth=getAuth(app),db=getFirestore(app);
+const CEO="j3FlV0vamTUydQl8jPLfSMYu6ny2";
+const PACKS=[{coins:50,price:5000},{coins:150,price:12000},{coins:500,price:35000}];
+let me=null,isAdmin=false,tab="game",cfg={cardText:"Admin to'lov ma'lumotini hali kiritmagan.",packs:PACKS};
+const $=s=>document.querySelector(s),app$=$("#app");
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const err=e=>({"auth/invalid-credential":"Email yoki parol noto'g'ri","auth/email-already-in-use":"Bu email band","auth/weak-password":"Parol kamida 6 belgi","auth/invalid-email":"Email noto'g'ri","permission-denied":"Ruxsat yo'q (Firestore qoidalarini joylang)"}[e.code]||e.message||"Xatolik");
+let loop=null;
 
-<main>
- <section class="hero">
-  <div class="kicker">GAB-X GLOBAL ENTERTAINMENT</div>
-  <h1>MINI <span style="color:#e8bd62">GAMES</span></h1>
-  <p>Virtual o‘yinlar. Virtual ballar. Cheksiz qiziqarli tajriba.</p>
- </section>
+await setPersistence(auth,browserLocalPersistence);
+onAuthStateChanged(auth,async u=>{
+  stop();
+  if(!u){me=null;isAdmin=false;return authView();}
+  try{
+    const r=doc(db,"users",u.uid);let s=await getDoc(r);
+    if(!s.exists()){await setDoc(r,{name:u.email.split("@")[0],email:u.email,coins:0,points:0,best:0,createdAt:serverTimestamp()});s=await getDoc(r);}
+    me={uid:u.uid,...s.data()};
+    isAdmin=u.uid===CEO||(await getDoc(doc(db,"admins",u.uid))).exists();
+    const c=await getDoc(doc(db,"settings","main"));if(c.exists())cfg={...cfg,...c.data()};
+  }catch(e){return app$.innerHTML=`<div class="card msg">${esc(err(e))}</div>`;}
+  render();
+});
 
- <div class="stats">
-  <div class="stat"><span>Joriy balans</span><strong id="statBalance">1000</strong></div>
-  <div class="stat"><span>O‘ynalgan o‘yinlar</span><strong id="played">0</strong></div>
-  <div class="stat"><span>Eng yuqori natija</span><strong id="best">1000</strong></div>
- </div>
-
- <section id="home">
-  <h2 class="section-title">O‘yinlar</h2>
-  <div class="games">
-   <div class="game" onclick="openGame('slot')">
-    <div class="symbol">777</div>
-    <h3>Slot Machine</h3><p>Uchta belgini moslang</p>
-   </div>
-   <div class="game" onclick="openGame('wheel')">
-    <div class="symbol">WHEEL</div>
-    <h3>Lucky Wheel</h3><p>Omad g‘ildiragini aylantiring</p>
-   </div>
-   <div class="game" onclick="openGame('coin')">
-    <div class="symbol">COIN</div>
-    <h3>Coin Flip</h3><p>Tanga natijasini toping</p>
-   </div>
-   <div class="game" onclick="openGame('dice')">
-    <div class="symbol">DICE</div>
-    <h3>Dice</h3><p>Kubik bilan o‘ynang</p>
-   </div>
-   <div class="game" onclick="openGame('leader')">
-    <div class="symbol">TOP</div>
-    <h3>Leaderboard</h3><p>Natijalaringiz</p>
-   </div>
-   <div class="game" onclick="openGame('bonus')">
-    <div class="symbol">DAILY</div>
-    <h3>Daily Bonus</h3><p>Kunlik virtual bonus</p>
-   </div>
-  </div>
- </section>
-
- <section class="game-area" id="slot">
-  <div class="game-head"><h2>Slot Machine</h2><button class="back" onclick="home()">Orqaga</button></div>
-  <div class="playbox">
-   <p>3 ta belgi bir xil chiqsa 500 coin!</p>
-   <div class="display" id="slotResult">777</div>
-   <div class="controls">
-    <select id="slotBet"><option value="10">10 coin</option><option value="25">25 coin</option><option value="50">50 coin</option></select>
-   </div>
-   <button class="gold-btn" onclick="spinSlot()">AYLANTIRISH</button>
-   <div class="message" id="slotMsg"></div>
-  </div>
- </section>
-
- <section class="game-area" id="wheel">
-  <div class="game-head"><h2>Lucky Wheel</h2><button class="back" onclick="home()">Orqaga</button></div>
-  <div class="playbox">
-   <p>Aylantirish bepul. Natija virtual ballarda.</p>
-   <div class="wheel" id="wheelVisual"><span>GAB-X</span></div>
-   <button class="gold-btn" id="wheelBtn" onclick="spinWheel()">AYLANTIRISH</button>
-   <div class="message" id="wheelMsg"></div>
-  </div>
- </section>
-
- <section class="game-area" id="coin">
-  <div class="game-head"><h2>Coin Flip</h2><button class="back" onclick="home()">Orqaga</button></div>
-  <div class="playbox">
-   <p>Natijani oldindan taxmin qiling.</p>
-   <div class="coins">
-    <button class="coin" onclick="flipCoin('GERB')">GERB</button>
-    <button class="coin" onclick="flipCoin('RAQAM')">RAQAM</button>
-   </div>
-   <p class="message" id="coinMsg">Tanlovingizni bosing. O‘yin bepul.</p>
-   <div class="display" id="coinResult">?</div>
-  </div>
- </section>
-
- <section class="game-area" id="dice">
-  <div class="game-head"><h2>Dice</h2><button class="back" onclick="home()">Orqaga</button></div>
-  <div class="playbox">
-   <p>6 tushsa 100 virtual coin yutasiz. O‘yin bepul.</p>
-   <div class="dice" id="diceResult">?</div>
-   <button class="gold-btn" onclick="rollDice()">KUBIKNI TASHLASH</button>
-   <div class="message" id="diceMsg"></div>
-  </div>
- </section>
-
- <section class="game-area" id="leader">
-  <div class="game-head"><h2>Leaderboard</h2><button class="back" onclick="home()">Orqaga</button></div>
-  <div class="box">
-   <h3>Mahalliy natijangiz</h3>
-   <p class="message">Reyting faqat ushbu qurilmada saqlanadi.</p>
-   <table>
-    <thead><tr><th>O‘rin</th><th>O‘yinchi</th><th>Coin</th></tr></thead>
-    <tbody id="leaderRows"></tbody>
-   </table>
-  </div>
- </section>
-
- <section class="game-area" id="bonus">
-  <div class="game-head"><h2>Daily Bonus</h2><button class="back" onclick="home()">Orqaga</button></div>
-  <div class="playbox">
-   <div class="display">+100</div>
-   <p>Har kuni 100 ta virtual coin bonus.</p>
-   <button class="gold-btn" id="bonusBtn" onclick="claimBonus()">BONUSNI OLISH</button>
-   <div class="message" id="bonusMsg"></div>
-  </div>
- </section>
-
- <section class="box" style="margin-top:30px">
-  <h3>O‘yin tarixi</h3>
-  <div class="history" id="history">Hozircha o‘yinlar mavjud emas.</div>
- </section>
-</main>
-
-<footer>
- GAB-X MINI GAMES © <span id="year"></span><br><br>
- Faqat ko‘ngilochar virtual ballar. Haqiqiy pul tikish, pul yutish yoki yechish mavjud emas.
-</footer>
-
-<script>
-const KEY="gabx_minigames_v1";
-
-let data;
-try{
- data=JSON.parse(localStorage.getItem(KEY));
-}catch(e){data=null}
-
-if(!data || typeof data.balance!=="number"){
- data={
-  balance:1000,
-  played:0,
-  best:1000,
-  lastBonus:"",
-  history:[]
- };
+function authView(){
+  $("#nav").classList.add("hide");
+  app$.innerHTML=`<div class="card"><h1>GAB-X COIN RUSH</h1><p>Tangalarni tut, reytingga chiq!</p>
+  <input id="em" type="email" placeholder="Email"><input id="pw" type="password" placeholder="Parol (6+)">
+  <div class="row"><button id="li">Kirish</button><button id="su" class="s">Ro'yxatdan o'tish</button></div><div class="msg" id="m"></div></div>`;
+  const go=f=>async()=>{try{await f(auth,$("#em").value.trim(),$("#pw").value)}catch(e){$("#m").textContent=err(e)}};
+  $("#li").onclick=go(signInWithEmailAndPassword);$("#su").onclick=go(createUserWithEmailAndPassword);
 }
 
-function save(){
- data.balance=Math.max(0,Math.floor(data.balance));
- data.best=Math.max(data.best,data.balance);
- localStorage.setItem(KEY,JSON.stringify(data));
- update();
+function render(){
+  stop();
+  const tabs=[["game","🎮 O'yin"],["donat","💎 Donat"],["top","🏆 Reyting"]];if(isAdmin)tabs.push(["admin","⚙️ Admin"]);
+  const n=$("#nav");n.classList.remove("hide");
+  n.innerHTML=tabs.map(([k,l])=>`<button class="${k===tab?"a":""}" data-k="${k}">${l}</button>`).join("");
+  n.querySelectorAll("button").forEach(b=>b.onclick=()=>{tab=b.dataset.k;render()});
+  const head=`<div class="top"><h1>GAB-X COIN RUSH</h1><button class="s" id="out">Chiqish</button></div>
+  <div class="card row"><span>${esc(me.name)}</span><span class="coin">🪙 ${me.coins}</span><span>⭐ ${me.points} (rekord ${me.best})</span></div>`;
+  app$.innerHTML=head+`<div id="v"></div>`;$("#out").onclick=()=>signOut(auth);
+  ({game:gameView,donat:donatView,top:topView,admin:adminView})[tab]();
 }
 
-function update(){
- document.getElementById("balance").textContent=data.balance;
- document.getElementById("statBalance").textContent=data.balance;
- document.getElementById("played").textContent=data.played;
- document.getElementById("best").textContent=data.best;
- document.getElementById("year").textContent=new Date().getFullYear();
- renderHistory();
+/* ---------- O'YIN ---------- */
+function gameView(){
+  $("#v").innerHTML=`<div class="card"><div class="row"><b id="sc">0</b><b id="lv">❤️❤️❤️</b><button class="s" id="bx">x2 boost (5🪙)</button></div>
+  <canvas id="cv" width="360" height="480"></canvas><button id="st" style="width:100%;margin-top:8px">BOSHLASH</button><div class="msg" id="m"></div>
+  <small>Sariq tanga +1, ko'k kristall +5, 💣 dan qoch. Ballar faqat reyting uchun; 🪙 coin faqat donat orqali beriladi.</small></div>`;
+  let boost=false;
+  $("#bx").onclick=async()=>{if(boost)return;if(me.coins<5)return $("#m").textContent="Coin yetarli emas";
+    try{await updateDoc(doc(db,"users",me.uid),{coins:me.coins-5});me.coins-=5;boost=true;$("#bx").textContent="x2 faol ✓";}catch(e){$("#m").textContent=err(e)}};
+  $("#st").onclick=()=>{$("#st").classList.add("hide");play(boost);boost=false;};
+}
+function play(boost){
+  const cv=$("#cv"),x=cv.getContext("2d");let px=180,items=[],score=0,lives=3,t=0,over=false;
+  const mv=e=>{const r=cv.getBoundingClientRect(),p=(e.touches?e.touches[0]:e).clientX;px=(p-r.left)/r.width*360};
+  cv.onpointermove=mv;cv.ontouchmove=e=>{e.preventDefault();mv(e)};
+  loop=setInterval(()=>{
+    t++;const sp=3+Math.min(t/300,5);
+    if(t%Math.max(10,28-Math.floor(t/120))===0){const r=Math.random();items.push({x:20+Math.random()*320,y:-20,k:r<.2?"b":r<.32?"g":"c"});}
+    x.clearRect(0,0,360,480);
+    x.fillStyle="#9b5cff";x.fillRect(px-32,450,64,12);
+    items.forEach(i=>{i.y+=sp;x.font="26px serif";x.textAlign="center";x.fillText(i.k==="c"?"🪙":i.k==="g"?"💎":"💣",i.x,i.y);
+      if(i.y>440&&i.y<470&&Math.abs(i.x-px)<38){i.d=1;if(i.k==="b")lives--;else score+=(i.k==="g"?5:1)*(boost?2:1);}});
+    items=items.filter(i=>!i.d&&i.y<500);
+    $("#sc").textContent="⭐ "+score;$("#lv").textContent="❤️".repeat(Math.max(lives,0));
+    if(lives<=0&&!over){over=true;stop();finish(score);}
+  },30);
+}
+async function finish(score){
+  const add=Math.min(score,300),best=Math.max(me.best,score);
+  try{await updateDoc(doc(db,"users",me.uid),{points:me.points+add,best});me.points+=add;me.best=best;}catch(e){}
+  $("#m").textContent=`O'yin tugadi! Natija: ${score}`;$("#st").classList.remove("hide");$("#st").textContent="YANA O'YNA";
+  $("#st").onclick=()=>render();
+}
+function stop(){clearInterval(loop);loop=null}
+
+/* ---------- DONAT ---------- */
+async function donatView(){
+  const packs=cfg.packs||PACKS;
+  $("#v").innerHTML=`<div class="card"><h3>💎 Coin sotib olish</h3><div class="msg" style="color:var(--t)">${esc(cfg.cardText)}</div>
+  <select id="pk">${packs.map((p,i)=>`<option value="${i}">${p.coins} 🪙 — ${p.price} so'm</option>`).join("")}</select>
+  <input id="nt" placeholder="To'lov izohi (ism, vaqt, oxirgi 4 raqam)"><button id="sd" style="width:100%">So'rov yuborish</button><div class="msg" id="m"></div>
+  <small>To'lovdan so'ng admin tekshirib, coinni qo'shadi. Coinlar o'yin ichida ishlatiladi, pulga almashtirilmaydi.</small></div>
+  <div class="card"><h3>Mening so'rovlarim</h3><div id="ls">Yuklanmoqda...</div></div>`;
+  $("#sd").onclick=async()=>{const p=packs[$("#pk").value],nt=$("#nt").value.trim();if(nt.length<3)return $("#m").textContent="Izoh yozing";
+    try{await addDoc(collection(db,"donations"),{uid:me.uid,name:me.name,coins:p.coins,price:p.price,note:nt,status:"pending",createdAt:serverTimestamp()});donatView();}catch(e){$("#m").textContent=err(e)}};
+  try{const s=await getDocs(query(collection(db,"donations"),where("uid","==",me.uid),orderBy("createdAt","desc"),limit(20)));
+    $("#ls").innerHTML=s.empty?"Hali yo'q":s.docs.map(d=>{const v=d.data();return`<div class="row"><span>${v.coins} 🪙</span><span class="pill">${{pending:"⏳ kutilmoqda",approved:"✅ tasdiqlandi",rejected:"❌ rad etildi"}[v.status]}</span></div>`}).join("");
+  }catch(e){$("#ls").textContent=err(e)}
 }
 
-function log(text){
- data.history.unshift(text);
- data.history=data.history.slice(0,8);
+/* ---------- REYTING ---------- */
+async function topView(){
+  $("#v").innerHTML=`<div class="card"><h3>🏆 Top 20</h3><div id="ls">Yuklanmoqda...</div></div>`;
+  try{const s=await getDocs(query(collection(db,"users"),orderBy("points","desc"),limit(20)));
+    $("#ls").innerHTML=s.docs.map((d,i)=>`<div class="row"><span>${i+1}. ${esc(d.data().name)}</span><b>${d.data().points} ⭐</b></div>`).join("");
+  }catch(e){$("#ls").textContent=err(e)}
 }
 
-function play(){
- data.played++;
+/* ---------- ADMIN ---------- */
+async function adminView(){
+  if(!isAdmin)return;
+  $("#v").innerHTML=`<div class="card"><h3>Kutilayotgan donatlar</h3><div id="pd">Yuklanmoqda...</div></div>
+  <div class="card"><h3>To'lov ma'lumoti</h3><textarea id="ct" rows="3">${esc(cfg.cardText)}</textarea><button id="sv">Saqlash</button><div class="msg" id="m"></div></div>
+  <div class="card"><h3>Foydalanuvchiga coin berish</h3><input id="ue" placeholder="Foydalanuvchi emaili"><input id="ua" type="number" placeholder="Coin soni"><button id="ug">Berish</button><div class="msg" id="m2"></div></div>
+  ${me.uid===CEO?`<div class="card"><h3>👑 Adminlar (faqat CEO)</h3><input id="au" placeholder="Admin qilinadigan UID"><button id="aa">Admin qilish</button> <button id="ar" class="r">Olib tashlash</button><div class="msg" id="m3"></div></div>`:""}`;
+  try{const s=await getDocs(query(collection(db,"donations"),where("status","==","pending"),orderBy("createdAt","asc"),limit(50)));
+    $("#pd").innerHTML=s.empty?"Yo'q":s.docs.map(d=>{const v=d.data();return`<div class="card"><b>${esc(v.name)}</b> — ${v.coins} 🪙 / ${v.price} so'm<br><small>${esc(v.note)}</small><div class="row" style="margin-top:6px"><button class="ok" data-a="${d.id}|${v.uid}|${v.coins}">Tasdiqlash</button><button class="r" data-r="${d.id}">Rad etish</button></div></div>`}).join("");
+    document.querySelectorAll("[data-a]").forEach(b=>b.onclick=async()=>{const[i,u,c]=b.dataset.a.split("|");const w=writeBatch(db);
+      w.update(doc(db,"donations",i),{status:"approved",by:me.uid});w.update(doc(db,"users",u),{coins:increment(+c)});try{await w.commit();adminView()}catch(e){alert(err(e))}});
+    document.querySelectorAll("[data-r]").forEach(b=>b.onclick=async()=>{try{await updateDoc(doc(db,"donations",b.dataset.r),{status:"rejected",by:me.uid});adminView()}catch(e){alert(err(e))}});
+  }catch(e){$("#pd").textContent=err(e)+" (indeks kerak bo'lsa, konsoldagi havolani bosing)"}
+  $("#sv").onclick=async()=>{try{await setDoc(doc(db,"settings","main"),{cardText:$("#ct").value,packs:cfg.packs||PACKS},{merge:true});cfg.cardText=$("#ct").value;$("#m").textContent="Saqlandi ✓"}catch(e){$("#m").textContent=err(e)}};
+  $("#ug").onclick=async()=>{try{const s=await getDocs(query(collection(db,"users"),where("email","==",$("#ue").value.trim()),limit(1)));
+    if(s.empty)return $("#m2").textContent="Topilmadi";await updateDoc(s.docs[0].ref,{coins:increment(+$("#ua").value)});$("#m2").textContent="Berildi ✓"}catch(e){$("#m2").textContent=err(e)}};
+  if(me.uid===CEO){
+    $("#aa").onclick=async()=>{try{await setDoc(doc(db,"admins",$("#au").value.trim()),{at:serverTimestamp()});$("#m3").textContent="Admin qo'shildi ✓"}catch(e){$("#m3").textContent=err(e)}};
+    $("#ar").onclick=async()=>{try{await deleteDoc(doc(db,"admins",$("#au").value.trim()));$("#m3").textContent="Olib tashlandi ✓"}catch(e){$("#m3").textContent=err(e)}};
+  }
 }
-
-function openGame(id){
- document.getElementById("home").classList.add("hidden");
- document.querySelectorAll(".game-area").forEach(x=>x.classList.remove("active"));
- document.getElementById(id).classList.add("active");
- if(id==="leader")renderLeader();
- window.scrollTo(0,0);
-}
-
-function home(){
- document.getElementById("home").classList.remove("hidden");
- document.querySelectorAll(".game-area").forEach(x=>x.classList.remove("active"));
- window.scrollTo(0,0);
-}
-
-function message(id,text,type=""){
- const el=document.getElementById(id);
- el.textContent=text;
- el.className="message "+type;
-}
-
-// SLOT
-function spinSlot(){
- const bet=Number(document.getElementById("slotBet").value);
- if(data.balance<bet){
-  message("slotMsg","Coin yetarli emas.","bad");return;
- }
- data.balance-=bet;
- const symbols=["7","7","7","★","◆","●","A","B"];
- const result=Array.from({length:3},()=>symbols[Math.floor(Math.random()*symbols.length)]);
- document.getElementById("slotResult").textContent=result.join("  ");
- let reward=0;
- if(result.every(x=>x===result[0])){
-  reward=result[0]==="7"?500:150;
- }else if(result[0]===result[1] || result[1]===result[2] || result[0]===result[2]){
-  reward=bet*2;
- }
- data.balance+=reward;
- play();
- log("Slot: "+result.join("")+" | +"+reward+" coin");
- message("slotMsg",reward?"Siz "+reward+" coin oldingiz!":"Bu safar sovrin yo‘q.",reward?"good":"");
- save();
-}
-
-// WHEEL
-let wheelBusy=false;
-function spinWheel(){
- if(wheelBusy)return;
- wheelBusy=true;
- const btn=document.getElementById("wheelBtn");
- btn.disabled=true;
- const rewards=[0,10,20,30,50,75,100,150];
- const reward=rewards[Math.floor(Math.random()*rewards.length)];
- const wheel=document.getElementById("wheelVisual");
- wheel.style.transform="rotate("+(1800+Math.floor(Math.random()*360))+"deg)";
- setTimeout(()=>{
-  data.balance+=reward;
-  play();
-  log("Wheel: +"+reward+" coin");
-  message("wheelMsg","Natija: +"+reward+" coin",reward?"good":"");
-  save();
-  wheelBusy=false;
-  btn.disabled=false;
-  wheel.style.transition="none";
-  wheel.style.transform="rotate(0deg)";
-  setTimeout(()=>wheel.style.transition="",30);
- },3000);
-}
-
-// COIN
-function flipCoin(choice){
- const result=Math.random()<.5?"GERB":"RAQAM";
- const reward=result===choice?25:0;
- data.balance+=reward;
- play();
- document.getElementById("coinResult").textContent=result;
- log("Coin Flip: "+result+" | +"+reward);
- message("coinMsg",reward?"To‘g‘ri topdingiz! +25 coin":"Bu safar topilmadi. +0 coin",reward?"good":"");
- save();
-}
-
-// DICE
-function rollDice(){
- const result=Math.floor(Math.random()*6)+1;
- const faces=["","⚀","⚁","⚂","⚃","⚄","⚅"];
- const reward=result===6?100:0;
- data.balance+=reward;
- play();
- document.getElementById("diceResult").textContent=faces[result];
- log("Dice: "+result+" | +"+reward);
- message("diceMsg",reward?"6 tushdi! +100 coin":"Natija: "+result+". Keyingi safar omad!",reward?"good":"");
- save();
-}
-
-// BONUS
-function today(){
- const d=new Date();
- return d.getFullYear()+"-"+d.getMonth()+"-"+d.getDate();
-}
-function refreshBonus(){
- const claimed=data.lastBonus===today();
- const btn=document.getElementById("bonusBtn");
- btn.disabled=claimed;
- btn.textContent=claimed?"BONUS OLINGAN":"BONUSNI OLISH";
- message("bonusMsg",claimed?"Bugungi bonus olindi. Ertaga qayting.":"Bugungi bonus sizni kutmoqda.");
-}
-function claimBonus(){
- if(data.lastBonus===today())return;
- data.balance+=100;
- data.lastBonus=today();
- log("Kunlik bonus: +100 coin");
- save();
- refreshBonus();
-}
-
-// LEADERBOARD
-function renderLeader(){
- const rows=[
-  {name:"Siz",score:data.balance},
-  {name:"GAB-X Player",score:850},
-  {name:"Digital Player",score:650},
-  {name:"Mini Games User",score:420}
- ].sort((a,b)=>b.score-a.score);
- document.getElementById("leaderRows").innerHTML=rows.map((x,i)=>
-  `<tr><td>${i+1}</td><td>${x.name}</td><td>${x.score}</td></tr>`
- ).join("");
-}
-
-function renderHistory(){
- const el=document.getElementById("history");
- el.textContent=data.history.length?data.history.join(" | "):"Hozircha o‘yinlar mavjud emas.";
-}
-
-update();
-refreshBonus();
-</script>
-</body>
-</html>
+</script></body></html>
